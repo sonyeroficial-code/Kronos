@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Panel Vendedor SONYER Pro</title>
+
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#ffffff;
+      --card-2:#f9fafb;
+      --ink:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --dark:#0b1220;
+      --dark-2:#111c31;
+      --blue:#2457d6;
+      --blue-2:#0ea5e9;
+      --green:#15803d;
+      --red:#b91c1c;
+      --amber:#9a5a00;
+      --soft-blue:#eef4ff;
+      --soft-green:#eaf8ef;
+      --soft-red:#fdecec;
+      --soft-amber:#fff6d8;
+      --soft-gray:#f3f4f6;
+      --shadow:0 10px 28px rgba(17,24,39,.07);
+      --hero:linear-gradient(135deg,#07101f,#13223b);
+      --topbar:linear-gradient(135deg,#0b1220,#111c31);
+      --brand-glow:rgba(36,87,214,.18);
+    }
+
+    html[data-theme="dark"]{
+      --bg:#09111f;
+      --card:#0f172a;
+      --card-2:#111827;
+      --ink:#e5eefc;
+      --muted:#94a3b8;
+      --line:#243041;
+      --dark:#060b16;
+      --dark-2:#0d1628;
+      --blue:#3b82f6;
+      --blue-2:#38bdf8;
+      --green:#22c55e;
+      --red:#ef4444;
+      --amber:#f59e0b;
+      --soft-blue:#13213b;
+      --soft-green:#10281a;
+      --soft-red:#341718;
+      --soft-amber:#352b10;
+      --soft-gray:#1a2332;
+      --shadow:0 12px 30px rgba(0,0,0,.28);
+      --hero:linear-gradient(135deg,#030712,#0a1426);
+      --topbar:linear-gradient(135deg,#030712,#0a1422);
+      --brand-glow:rgba(59,130,246,.22);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+      transition:background .18s ease, color .18s ease;
+    }
+
+    button,input,select,textarea{font:inherit}
+    button{
+      border:0;
+      cursor:pointer;
+      font-weight:750;
+      transition:.14s ease;
+    }
+    button:active{transform:scale(.98)}
+    .hidden{display:none!important}
+
+    .login-page{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:16px;
+      background:
+        radial-gradient(circle at top left, rgba(14,165,233,.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(36,87,214,.16), transparent 25%),
+        var(--hero);
+    }
+
+    .login-card{
+      width:100%;
+      max-width:360px;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      padding:18px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+    }
+
+    .login-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .brand{
+      display:flex;
+      gap:11px;
+      align-items:center;
+      min-width:0;
+    }
+
+    .logo-box{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--blue),var(--blue-2));
+      color:white;
+      display:grid;
+      place-items:center;
+      font-size:15px;
+      font-weight:900;
+      letter-spacing:-.05em;
+      box-shadow:0 10px 24px var(--brand-glow);
+      flex:0 0 auto;
+    }
+
+    .brand-copy{
+      min-width:0;
+    }
+
+    .brand-title{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .brand-name{
+      font-size:19px;
+      line-height:1.05;
+      letter-spacing:-.04em;
+      font-weight:900;
+    }
+
+    .owner-tag{
+      display:inline-flex;
+      align-items:center;
+      height:22px;
+      padding:0 8px;
+      border-radius:999px;
+      background:var(--soft-blue);
+      color:var(--blue);
+      font-size:10.5px;
+      font-weight:900;
+      border:1px solid rgba(36,87,214,.14);
+    }
+
+    .brand-sub{
+      color:var(--muted);
+      font-size:11.5px;
+      line-height:1.35;
+      margin-top:4px;
+    }
+
+    .theme-btn{
+      min-width:72px;
+      height:32px;
+      border-radius:11px;
+      background:var(--soft-gray);
+      color:var(--ink);
+      border:1px solid var(--line);
+      font-size:11px;
+      font-weight:850;
+      padding:0 10px;
+      flex:0 0 auto;
+    }
+
+    label{
+      display:block;
+      margin:10px 0 5px;
+      color:var(--ink);
+      font-size:11.5px;
+      font-weight:800;
+    }
+
+    input,select,textarea{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:11px;
+      padding:9px 10px;
+      background:var(--card);
+      color:var(--ink);
+      outline:none;
+      font-size:13px;
+    }
+
+    input::placeholder, textarea::placeholder{color:var(--muted)}
+    input:focus,select:focus,textarea:focus{
+      border-color:#93b6ff;
+      box-shadow:0 0 0 3px rgba(36,87,214,.12);
+    }
+
+    .config{
+      margin-top:10px;
+      border:1px solid var(--line);
+      border-radius:13px;
+      overflow:hidden;
+      background:var(--card-2);
+    }
+
+    .config summary{
+      padding:9px 10px;
+      cursor:pointer;
+      font-size:12px;
+      font-weight:800;
+      color:var(--ink);
+    }
+
+    .config .inner{padding:0 10px 10px}
+
+    .msg{
+      display:none;
+      margin-top:10px;
+      background:var(--soft-red);
+      color:var(--red);
+      border:1px solid rgba(185,28,28,.18);
+      border-radius:12px;
+      padding:9px;
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    .btn{
+      min-height:36px;
+      border-radius:10px;
+      padding:8px 10px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:5px;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .btn-primary{background:var(--blue);color:white}
+    .btn-dark{background:var(--dark);color:white}
+    .btn-light{background:var(--soft-blue);color:var(--blue)}
+    .btn-green{background:var(--soft-green);color:var(--green)}
+    .btn-red{background:var(--soft-red);color:var(--red)}
+    .btn-amber{background:var(--soft-amber);color:var(--amber)}
+    .btn-gray{background:var(--soft-gray);color:var(--ink)}
+    .btn-full{width:100%;margin-top:13px}
+    .btn-xs{min-height:30px;border-radius:9px;padding:6px 7px;font-size:11.5px}
+
+    .app{min-height:100vh;padding-bottom:56px}
+
+    .top{
+      position:sticky;
+      top:0;
+      z-index:30;
+      background:
+        radial-gradient(circle at left top, rgba(14,165,233,.14), transparent 20%),
+        var(--topbar);
+      color:white;
+      box-shadow:0 8px 20px rgba(17,24,39,.18);
+      padding:8px 10px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+
+    .top-inner{
+      max-width:920px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+    }
+
+    .seller{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      min-width:0;
+    }
+
+    .seller .logo-box{
+      width:34px;
+      height:34px;
+      border-radius:11px;
+      font-size:13px;
+      box-shadow:none;
+    }
+
+    .seller h2{
+      max-width:55vw;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:15px;
+      margin:0;
+    }
+
+    .seller .sub{
+      color:#cbd5e1;
+      max-width:60vw;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      font-size:10.5px;
+      margin-top:2px;
+    }
+
+    .seller .owner-tag{
+      height:18px;
+      padding:0 7px;
+      font-size:9.5px;
+      background:rgba(255,255,255,.10);
+      color:#dbeafe;
+      border:1px solid rgba(255,255,255,.10);
+      margin-top:3px;
+    }
+
+    .top-actions{
+      display:flex;
+      gap:5px;
+      flex:0 0 auto;
+    }
+
+    .icon-btn{
+      min-width:34px;
+      height:32px;
+      border-radius:10px;
+      padding:0 9px;
+      background:rgba(255,255,255,.10);
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+      font-size:10.5px;
+      font-weight:850;
+    }
+
+    .main{
+      max-width:920px;
+      margin:0 auto;
+      padding:8px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:5px;
+      margin-bottom:8px;
+    }
+
+    .stat{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:11px;
+      padding:6px;
+      box-shadow:var(--shadow);
+      min-width:0;
+    }
+
+    .stat small{
+      display:block;
+      color:var(--muted);
+      font-size:8px;
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.02em;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .stat strong{
+      display:block;
+      margin-top:3px;
+      font-size:16px;
+      line-height:1;
+    }
+
+    .tools{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:8px;
+      box-shadow:var(--shadow);
+      margin-bottom:8px;
+    }
+
+    .tools-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:6px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:6px;
+      overflow:auto;
+      padding-top:7px;
+      scrollbar-width:none;
+    }
+    .tabs::-webkit-scrollbar{display:none}
+
+    .tab{
+      flex:0 0 auto;
+      border:1px solid var(--line);
+      background:var(--card);
+      color:var(--ink);
+      border-radius:999px;
+      padding:6px 8px;
+      font-size:10.5px;
+      font-weight:800;
+    }
+
+    .tab.active{
+      background:var(--dark);
+      color:white;
+      border-color:var(--dark);
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:8px;
+      margin:8px 1px;
+    }
+
+    .section-head h2{font-size:15px;margin:0}
+    .section-head .sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px;
+    }
+
+    .client{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:13px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+
+    .client-line{
+      height:3px;
+      background:linear-gradient(90deg,var(--blue),var(--blue-2));
+    }
+
+    .client-body{padding:8px}
+
+    .client-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:7px;
+      margin-bottom:7px;
+    }
+
+    .identity{min-width:0}
+    .identity strong{
+      display:block;
+      font-size:13px;
+      line-height:1.15;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:210px;
+    }
+
+    .identity small{
+      display:block;
+      color:var(--muted);
+      margin-top:2px;
+      font-size:10.5px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width:210px;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      border-radius:999px;
+      padding:4px 7px;
+      font-size:10.5px;
+      font-weight:850;
+      white-space:nowrap;
+      flex:0 0 auto;
+    }
+
+    .ok{background:var(--soft-green);color:var(--green)}
+    .pend{background:var(--soft-gray);color:var(--ink)}
+    .bad{background:var(--soft-red);color:var(--red)}
+    .warn{background:var(--soft-amber);color:var(--amber)}
+    .info{background:var(--soft-blue);color:var(--blue)}
+
+    .data-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5px;
+    }
+
+    .data{
+      background:var(--card-2);
+      border:1px solid var(--line);
+      border-radius:10px;
+      padding:6px;
+      min-width:0;
+    }
+
+    .data small{
+      display:block;
+      color:var(--muted);
+      font-size:8.5px;
+      font-weight:850;
+      text-transform:uppercase;
+      letter-spacing:.02em;
+      margin-bottom:2px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .data span{
+      display:block;
+      font-size:11.5px;
+      font-weight:780;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:5px;
+      margin:7px 0;
+    }
+
+    .actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5px;
+    }
+
+    .empty{
+      display:none;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:18px 12px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .empty-mark{
+      width:45px;
+      height:45px;
+      border-radius:14px;
+      background:var(--soft-blue);
+      color:var(--blue);
+      display:grid;
+      place-items:center;
+      margin:0 auto 8px;
+      font-weight:900;
+      font-size:13px;
+    }
+
+    .query{
+      margin-top:8px;
+      padding:8px;
+      border-radius:11px;
+      background:var(--card-2);
+      border:1px solid var(--line);
+      color:var(--muted);
+      text-align:left;
+      font-size:10.8px;
+      line-height:1.35;
+    }
+
+    .bottom-nav{
+      position:fixed;
+      left:8px;
+      right:8px;
+      bottom:8px;
+      z-index:40;
+      max-width:430px;
+      margin:0 auto;
+      background:var(--dark);
+      border-radius:15px;
+      padding:5px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:4px;
+      box-shadow:0 14px 34px rgba(17,24,39,.26);
+      border:1px solid rgba(255,255,255,.04);
+    }
+
+    .navbtn{
+      border-radius:11px;
+      background:transparent;
+      color:#cbd5e1;
+      min-height:34px;
+      font-size:10.5px;
+      padding:4px;
+    }
+
+    .navbtn.active{
+      background:var(--blue);
+      color:white;
+    }
+
+    .modal-bg{
+      position:fixed;
+      inset:0;
+      z-index:80;
+      background:rgba(0,0,0,.58);
+      display:grid;
+      place-items:end center;
+      padding:10px;
+    }
+
+    .modal{
+      width:100%;
+      max-width:500px;
+      max-height:86vh;
+      overflow:auto;
+      border-radius:18px;
+      background:var(--card);
+      padding:14px;
+      box-shadow:0 -16px 50px rgba(0,0,0,.28);
+      border:1px solid var(--line);
+    }
+
+    .modal-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+    }
+
+    .close{
+      width:32px;
+      height:32px;
+      border-radius:10px;
+      background:var(--soft-gray);
+      color:var(--ink);
+      font-size:19px;
+      padding:0;
+      border:1px solid var(--line);
+    }
+
+    .detail-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:5px;
+      margin-bottom:8px;
+    }
+
+    .notice{
+      margin-top:8px;
+      padding:9px;
+      border-radius:12px;
+      background:var(--soft-amber);
+      border:1px solid rgba(245,158,11,.18);
+      color:var(--amber);
+      font-size:12px;
+      line-height:1.35;
+    }
+
+    @media(max-width:760px){
+      .cards{grid-template-columns:1fr}
+    }
+
+    #splash{
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(59,130,246,.20), transparent 28%),
+        linear-gradient(135deg,#030712,#07111f 48%,#0b1220);
+      color:white;
+      transition:opacity .28s ease, visibility .28s ease;
+    }
+
+    #splash.done{
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+    }
+
+    .splash-card{
+      width:240px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      transform:translateY(-8px);
+    }
+
+    .splash-logo{
+      width:74px;
+      height:74px;
+      border-radius:24px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,#2563eb,#38bdf8);
+      color:white;
+      font-size:24px;
+      font-weight:950;
+      box-shadow:0 18px 55px rgba(37,99,235,.36);
+      letter-spacing:-.06em;
+    }
+
+    .splash-name{
+      margin-top:14px;
+      font-size:19px;
+      font-weight:950;
+      letter-spacing:.18em;
+    }
+
+    .splash-text{
+      margin-top:6px;
+      color:#94a3b8;
+      font-size:12px;
+      line-height:1.4;
+    }
+
+    .splash-loader{
+      width:43px;
+      height:43px;
+      border-radius:50%;
+      border:4px solid rgba(148,163,184,.22);
+      border-top-color:#3b82f6;
+      margin-top:23px;
+      animation:splashSpin .85s linear infinite;
+    }
+
+    .splash-skip{
+      display:none;
+      margin-top:18px;
+      min-height:34px;
+      border-radius:999px;
+      padding:0 14px;
+      background:rgba(255,255,255,.08);
+      color:#e5e7eb;
+      border:1px solid rgba(255,255,255,.12);
+      font-size:11.5px;
+      font-weight:850;
+    }
+
+    #splash.slow .splash-skip{display:inline-flex;align-items:center;justify-content:center;}
+
+    @keyframes splashSpin{to{transform:rotate(360deg)}}
+
+  
+#installAppBtn{
+  position:fixed;
+  left:50%;
+  bottom:64px;
+  transform:translateX(-50%);
+  z-index:10000;
+  min-height:40px;
+  border-radius:999px;
+  padding:0 18px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(135deg,#2563eb,#38bdf8);
+  color:#fff;
+  font-size:13px;
+  font-weight:850;
+  box-shadow:0 14px 34px rgba(37,99,235,.28);
+  display:none;
+}
+#installAppBtn.show{display:inline-flex;align-items:center;justify-content:center;}
+
+</style>
+
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SONYER" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+</head>
+
+<body>
+<button id="installAppBtn" type="button">Instalar app SONYER</button>
+
+  <div id="splash">
+    <div class="splash-card">
+      <div class="splash-logo">SY</div>
+      <div class="splash-name">SONYER</div>
+      <div class="splash-text">Verificando acceso seguro...</div>
+      <div class="splash-loader"></div>
+      <button class="splash-skip" type="button" onclick="document.getElementById('splash').classList.add('done')">Continuar</button>
+    </div>
+  </div>
+
+  <script>
+    window.__sonyBootFinished = false;
+    window.sonyFinishBoot = function(){
+      window.__sonyBootFinished = true;
+      var el = document.getElementById('splash');
+      if(el){ el.classList.add('done'); }
+    };
+    window.sonyShowBootSlow = function(){
+      var el = document.getElementById('splash');
+      if(el && !window.__sonyBootFinished){ el.classList.add('slow'); }
+    };
+    setTimeout(window.sonyShowBootSlow, 2500);
+    setTimeout(function(){
+      if(!window.__sonyBootFinished){ window.sonyFinishBoot(); }
+    }, 5200);
+  </script>
+
+  <section id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand">
+          <div class="logo-box">SY</div>
+          <div class="brand-copy">
+            <div class="brand-title">
+              <div class="brand-name">SONYER</div>
+              <div class="owner-tag">DUEÑO</div>
+            </div>
+            <div class="brand-sub">Panel de acceso del dueño con control de vendedores y usuarios.</div>
+          </div>
+        </div>
+        <button id="themeToggleLogin" class="theme-btn" type="button">Modo noche</button>
+      </div>
+
+      <label>Correo</label>
+      <input id="email" type="email" placeholder="correo@gmail.com" autocomplete="email">
+
+      <label>Contraseña</label>
+      <input id="password" type="password" placeholder="Contraseña" autocomplete="current-password">
+
+      <details class="config">
+        <summary>Configuración</summary>
+        <div class="inner">
+          <label>Colección</label>
+          <input id="collectionName" type="text" value="users">
+
+          <label>Campo vendedor</label>
+          <input id="sellerField" type="text" value="sellerId">
+
+          <label>Campo aprobación</label>
+          <input id="approvedField" type="text" value="approved">
+        </div>
+      </details>
+
+      <button id="loginBtn" class="btn btn-primary btn-full">Ingresar</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </section>
+
+  <section id="appPage" class="app hidden">
+    <header class="top">
+      <div class="top-inner">
+        <div class="seller">
+          <div id="sellerInitial" class="logo-box">SY</div>
+          <div>
+            <h2 id="sellerName">SONYER</h2>
+            <div class="owner-tag">DUEÑO</div>
+            <p id="sellerSub" class="sub">Cargando vendedor</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="themeToggleApp" class="icon-btn" title="Cambiar tema">TEMA</button>
+          <button id="refreshBtn" class="icon-btn" title="Actualizar">ACT</button>
+          <button id="logoutBtn" class="icon-btn" title="Salir">SAL</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stats">
+        <div class="stat">
+          <small>Total</small>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat">
+          <small>Aprobados</small>
+          <strong id="statApproved">0</strong>
+        </div>
+        <div class="stat">
+          <small>Pendientes</small>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="stat">
+          <small>Bloqueados</small>
+          <strong id="statBlocked">0</strong>
+        </div>
+      </section>
+
+      <section class="tools">
+        <div class="tools-grid">
+          <input id="searchInput" type="search" placeholder="Buscar usuario, correo, teléfono o ID">
+          <select id="sortSelect">
+            <option value="new">Recientes</option>
+            <option value="old">Antiguos</option>
+            <option value="name">Nombre A-Z</option>
+          </select>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-filter="all">Todos</button>
+          <button class="tab" data-filter="approved">Aprobados</button>
+          <button class="tab" data-filter="pending">Pendientes</button>
+          <button class="tab" data-filter="advised">Asesorados</button>
+          <button class="tab" data-filter="reset">Reset</button>
+          <button class="tab" data-filter="blocked">Bloqueados</button>
+        </div>
+      </section>
+
+      <div class="section-head">
+        <div>
+          <h2>Usuarios registrados</h2>
+          <p id="countText" class="sub">Cargando registros.</p>
+        </div>
+        <button id="exportBtn" class="btn btn-dark btn-xs">Exportar</button>
+      </div>
+
+      <section id="cards" class="cards"></section>
+
+      <section id="emptyBox" class="empty">
+        <div class="empty-mark">ID</div>
+        <h3>No se encontraron usuarios</h3>
+        <p id="emptyText" class="sub"></p>
+        <div id="queryBox" class="query"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="navbtn active" data-filter="all">Todos</button>
+      <button class="navbtn" data-filter="approved">Aprob.</button>
+      <button class="navbtn" data-filter="reset">Reset</button>
+      <button class="navbtn" data-filter="blocked">Bloq.</button>
+    </nav>
+  </section>
+
+  <div id="modalBg" class="modal-bg hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detalle</h3>
+        <button id="closeModal" class="close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      query,
+      where,
+      getDocs,
+      onSnapshot,
+      updateDoc,
+      serverTimestamp,
+      doc
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCfjKjr5rqM8qzpUpgqKfWMx3QsiPMHUeY",
+      authDomain: "login-48d79.firebaseapp.com",
+      projectId: "login-48d79",
+      storageBucket: "login-48d79.firebasestorage.app",
+      messagingSenderId: "1081911677152",
+      appId: "1:1081911677152:web:dfe5416b6fe656f8994085",
+      measurementId: "G-KG2RDVTX9E"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = (id) => document.getElementById(id);
+
+    let currentUser = null;
+    let currentSeller = null;
+    let currentFilter = "all";
+    let unsubscribe = null;
+    let records = [];
+
+    let settings = {
+      collectionName: localStorage.getItem("pv_collection") || "users",
+      sellerField: localStorage.getItem("pv_sellerField") || "sellerId",
+      approvedField: localStorage.getItem("pv_approvedField") || "approved"
+    };
+
+    $("collectionName").value = settings.collectionName;
+    $("sellerField").value = settings.sellerField;
+    $("approvedField").value = settings.approvedField;
+
+    $("loginBtn").addEventListener("click", login);
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+    $("refreshBtn").addEventListener("click", loadRecords);
+    $("searchInput").addEventListener("input", render);
+    $("sortSelect").addEventListener("change", render);
+    $("exportBtn").addEventListener("click", exportCSV);
+    $("closeModal").addEventListener("click", closeModal);
+    $("modalBg").addEventListener("click", (e) => { if(e.target.id === "modalBg") closeModal(); });
+    $("themeToggleLogin").addEventListener("click", toggleTheme);
+    $("themeToggleApp").addEventListener("click", toggleTheme);
+
+    document.querySelectorAll(".tab,.navbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".tab,.navbtn").forEach(x => x.classList.remove("active"));
+        document.querySelectorAll(`[data-filter="${currentFilter}"]`).forEach(x => x.classList.add("active"));
+        render();
+      });
+    });
+
+    initTheme();
+
+    async function login(){
+      saveSettings();
+      hideLoginMessage();
+
+      const email = $("email").value.trim();
+      const password = $("password").value.trim();
+
+      if(!email || !password){
+        showLoginMessage("Completa correo y contraseña.");
+        return;
+      }
+
+      try{
+        await signInWithEmailAndPassword(auth, email, password);
+      }catch(error){
+        console.error(error);
+        showLoginMessage("No se pudo ingresar. Revisa correo, contraseña o si el usuario está habilitado.");
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if(!user){
+        currentUser = null;
+        currentSeller = null;
+        records = [];
+        if(unsubscribe) unsubscribe();
+        $("loginPage").classList.remove("hidden");
+        $("appPage").classList.add("hidden");
+        if(window.sonyFinishBoot) window.sonyFinishBoot();
+        return;
+      }
+
+      currentUser = user;
+      saveSettings();
+
+      try{
+        const seller = await findSellerByLogin(user);
+
+        if(!seller){
+          await signOut(auth);
+          showLoginMessage("No encontré tu perfil en sellers. Debe existir un documento con tu mismo email o uid.");
+          return;
+        }
+
+        if(seller.active !== true){
+          await signOut(auth);
+          showLoginMessage("Tu perfil de vendedor está inactivo. Coloca active: true.");
+          return;
+        }
+
+        if(String(seller.role || "").toLowerCase() !== "seller"){
+          await signOut(auth);
+          showLoginMessage("Tu perfil no tiene role: seller.");
+          return;
+        }
+
+        currentSeller = seller;
+        currentSeller.sellerId = normalizeSeller(seller.sellerId || seller.docId);
+
+        $("sellerName").textContent = currentSeller.name || currentSeller.email || "SONYER";
+        $("sellerSub").textContent = "ID " + currentSeller.sellerId + " · " + (user.email || "");
+        $("sellerInitial").textContent = initials(currentSeller.name || currentSeller.sellerId);
+
+        $("loginPage").classList.add("hidden");
+        $("appPage").classList.remove("hidden");
+        if(window.sonyFinishBoot) window.sonyFinishBoot();
+
+        loadRecords();
+      }catch(error){
+        console.error(error);
+        await signOut(auth);
+        showLoginMessage("No se pudo validar el vendedor. Revisa reglas de Firestore.");
+        if(window.sonyFinishBoot) window.sonyFinishBoot();
+      }
+    });
+
+    async function findSellerByLogin(user){
+      const byUid = query(collection(db, "sellers"), where("uid", "==", user.uid));
+      const uidSnap = await getDocs(byUid);
+
+      if(!uidSnap.empty){
+        const d = uidSnap.docs[0];
+        return { docId: d.id, ...d.data() };
+      }
+
+      const byEmail = query(collection(db, "sellers"), where("email", "==", user.email));
+      const emailSnap = await getDocs(byEmail);
+
+      if(!emailSnap.empty){
+        const d = emailSnap.docs[0];
+        return { docId: d.id, ...d.data() };
+      }
+
+      return null;
+    }
+
+    function loadRecords(){
+      if(!currentSeller) return;
+      saveSettings();
+
+      if(unsubscribe) unsubscribe();
+
+      const sellerId = normalizeSeller(currentSeller.sellerId);
+
+      const qRecords = query(
+        collection(db, settings.collectionName),
+        where(settings.sellerField, "==", sellerId)
+      );
+
+      unsubscribe = onSnapshot(qRecords, (snapshot) => {
+        records = snapshot.docs.map(d => ({ id:d.id, ref:d.ref, ...d.data() }));
+        render();
+      }, (error) => {
+        console.error(error);
+        records = [];
+        render();
+        showEmpty(
+          "No se pudo leer la colección. Revisa reglas, colección y campo vendedor.",
+          "Consulta: " + settings.collectionName + " donde " + settings.sellerField + " = " + sellerId
+        );
+      });
+    }
+
+    function render(){
+      const term = $("searchInput").value.trim().toLowerCase();
+      const sort = $("sortSelect").value;
+
+      let list = records.filter(item => {
+        const searchable = [
+          item.id,
+          getUsername(item),
+          getName(item),
+          getEmail(item),
+          getPhone(item),
+          getPassword(item),
+          getDocument(item),
+          item[settings.sellerField],
+          item.emailNotification,
+          item.notificationEmail,
+          item.adviceNote,
+          item.blockReason,
+          formatDateTime(getCreatedAt(item))
+        ].join(" ").toLowerCase();
+
+        if(term && !searchable.includes(term)) return false;
+
+        if(currentFilter === "approved") return isApproved(item);
+        if(currentFilter === "pending") return !isApproved(item);
+        if(currentFilter === "advised") return isAdvised(item);
+        if(currentFilter === "reset") return isReset(item);
+        if(currentFilter === "blocked") return isBlocked(item);
+
+        return true;
+      });
+
+      list.sort((a,b) => {
+        if(sort === "old") return getTime(a) - getTime(b);
+        if(sort === "name") return getDisplayName(a).localeCompare(getDisplayName(b));
+        return getTime(b) - getTime(a);
+      });
+
+      updateStats();
+
+      const cards = $("cards");
+      cards.innerHTML = "";
+
+      if(list.length === 0){
+        if(records.length === 0){
+          showEmpty(
+            "No hay usuarios para tu ID de vendedor.",
+            "Consulta: " + settings.collectionName + " donde " + settings.sellerField + " = " + (currentSeller?.sellerId || "")
+          );
+        }else{
+          showEmpty(
+            "Hay usuarios, pero no coinciden con el filtro o búsqueda.",
+            "Registros del vendedor: " + records.length
+          );
+        }
+        $("countText").textContent = "Sin resultados visibles.";
+        return;
+      }
+
+      $("emptyBox").style.display = "none";
+      $("countText").textContent = list.length + " de " + records.length + " registro(s).";
+
+      for(const item of list){
+        const approvedText = isApproved(item) ? "Aprobado" : "Pendiente";
+        const approvedClass = isApproved(item) ? "ok" : "pend";
+        const blocked = isBlocked(item) ? `<span class="badge bad">Bloqueado</span>` : "";
+        const reset = isReset(item) ? `<span class="badge warn">Reset solicitado</span>` : "";
+        const advised = isAdvised(item) ? `<span class="badge info">Asesorado</span>` : `<span class="badge pend">Sin asesoría</span>`;
+        const createdAt = getCreatedAt(item);
+
+        const card = document.createElement("article");
+        card.className = "client";
+        card.innerHTML = `
+          <div class="client-line"></div>
+          <div class="client-body">
+            <div class="client-top">
+              <div class="identity">
+                <strong>${escapeHtml(getDisplayName(item))}</strong>
+                <small>${escapeHtml(getEmail(item))}</small>
+              </div>
+              <span class="badge ${approvedClass}">${approvedText}</span>
+            </div>
+
+            <div class="data-grid">
+              <div class="data">
+                <small>Usuario</small>
+                <span>${escapeHtml(getUsername(item))}</span>
+              </div>
+              <div class="data">
+                <small>Clave</small>
+                <span>${escapeHtml(getPassword(item))}</span>
+              </div>
+              <div class="data">
+                <small>Vendedor</small>
+                <span>${escapeHtml(item[settings.sellerField] || "")}</span>
+              </div>
+              <div class="data">
+                <small>Registro</small>
+                <span>${escapeHtml(formatDateTime(createdAt))}</span>
+              </div>
+            </div>
+
+            <div class="badge-row">
+              ${advised}
+              ${reset}
+              ${blocked}
+            </div>
+
+            <div class="actions">
+              <button class="btn btn-xs btn-light" data-action="view" data-id="${escapeHtml(item.id)}">Ver detalle</button>
+              <button class="btn btn-xs btn-green" data-action="approve" data-id="${escapeHtml(item.id)}">${isApproved(item) ? "Quitar aprobación" : "Aprobar"}</button>
+              <button class="btn btn-xs btn-amber" data-action="reset" data-id="${escapeHtml(item.id)}">Resetear ID</button>
+              <button class="btn btn-xs btn-red" data-action="block" data-id="${escapeHtml(item.id)}">${isBlocked(item) ? "Desbloquear" : "Bloquear"}</button>
+              <button class="btn btn-xs btn-gray" data-action="advice" data-id="${escapeHtml(item.id)}">Asesorar</button>
+            </div>
+          </div>
+        `;
+        cards.appendChild(card);
+      }
+
+      cards.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const item = records.find(x => x.id === btn.dataset.id);
+          if(!item) return;
+
+          if(btn.dataset.action === "view") openDetail(item);
+          if(btn.dataset.action === "advice") openAdvice(item);
+          if(btn.dataset.action === "approve") toggleApprove(item);
+          if(btn.dataset.action === "reset") requestReset(item);
+          if(btn.dataset.action === "block") toggleBlock(item);
+        });
+      });
+    }
+
+    function updateStats(){
+      $("statTotal").textContent = records.length;
+      $("statApproved").textContent = records.filter(isApproved).length;
+      $("statPending").textContent = records.filter(x => !isApproved(x)).length;
+      $("statBlocked").textContent = records.filter(isBlocked).length;
+    }
+
+    function openDetail(item){
+      const createdAt = getCreatedAt(item);
+      openModal("Detalle del usuario", `
+        <div class="detail-grid">
+          <div class="data"><small>Nombre</small><span>${escapeHtml(getDisplayName(item))}</span></div>
+          <div class="data"><small>Usuario</small><span>${escapeHtml(getUsername(item))}</span></div>
+          <div class="data"><small>Correo</small><span>${escapeHtml(getEmail(item))}</span></div>
+          <div class="data"><small>Notificación</small><span>${escapeHtml(getNotificationEmail(item))}</span></div>
+          <div class="data"><small>Clave</small><span>${escapeHtml(getPassword(item))}</span></div>
+          <div class="data"><small>Vendedor</small><span>${escapeHtml(item[settings.sellerField] || "")}</span></div>
+          <div class="data"><small>Aprobado</small><span>${isApproved(item) ? "Sí" : "No"}</span></div>
+          <div class="data"><small>Registro</small><span>${escapeHtml(formatDateTime(createdAt))}</span></div>
+          <div class="data"><small>ID documento</small><span>${escapeHtml(item.id)}</span></div>
+        </div>
+
+        <label>Nota de asesoría</label>
+        <textarea rows="4" readonly>${escapeHtml(item.adviceNote || "Sin nota registrada")}</textarea>
+
+        ${item.blockReason ? `<div class="notice"><strong>Motivo de bloqueo:</strong> ${escapeHtml(item.blockReason)}</div>` : ""}
+      `);
+    }
+
+    function openAdvice(item){
+      openModal("Registrar asesoría", `
+        <p class="brand-sub">Usuario: <strong>${escapeHtml(getDisplayName(item))}</strong></p>
+        <label>Nota de asesoría</label>
+        <textarea id="adviceNote" rows="5" placeholder="Escribe qué asesoría se realizó.">${escapeHtml(item.adviceNote || "")}</textarea>
+        <button id="saveAdviceBtn" class="btn btn-primary btn-full">Guardar asesoría</button>
+      `);
+
+      $("saveAdviceBtn").addEventListener("click", async () => {
+        const note = $("adviceNote").value.trim();
+
+        if(!note){
+          alert("Escribe una nota de asesoría.");
+          return;
+        }
+
+        try{
+          await updateDoc(doc(db, settings.collectionName, item.id), {
+            advised:true,
+            adviceStatus:"asesorado",
+            adviceNote:note,
+            advisedAt:serverTimestamp(),
+            advisedBy:currentUser.uid,
+            advisedBySellerId:currentSeller.sellerId,
+            updatedAt:serverTimestamp()
+          });
+          closeModal();
+          alert("Asesoría guardada.");
+        }catch(error){
+          console.error(error);
+          alert("No se pudo guardar. Revisa reglas de Firestore.");
+        }
+      });
+    }
+
+    async function toggleApprove(item){
+      const approve = !isApproved(item);
+      const ok = confirm(approve ? "¿Aprobar este usuario?" : "¿Quitar la aprobación de este usuario?");
+      if(!ok) return;
+
+      try{
+        await updateDoc(doc(db, settings.collectionName, item.id), {
+          [settings.approvedField]:approve,
+          approved:approve,
+          approvalStatus:approve ? "approved" : "pending",
+          approvedAt:approve ? serverTimestamp() : null,
+          approvedBy:approve ? currentUser.uid : "",
+          approvedBySellerId:approve ? currentSeller.sellerId : "",
+          updatedAt:serverTimestamp()
+        });
+        alert(approve ? "Usuario aprobado." : "Aprobación retirada.");
+      }catch(error){
+        console.error(error);
+        alert("No se pudo aprobar. Revisa reglas de Firestore.");
+      }
+    }
+
+    async function requestReset(item){
+      const ok = confirm("¿Solicitar reset de ID para este usuario?");
+      if(!ok) return;
+
+      try{
+        await updateDoc(doc(db, settings.collectionName, item.id), {
+          resetIdRequested:true,
+          idStatus:"reset_requested",
+          resetRequestedAt:serverTimestamp(),
+          resetRequestedBy:currentUser.uid,
+          resetRequestedBySellerId:currentSeller.sellerId,
+          updatedAt:serverTimestamp()
+        });
+        alert("Reset de ID solicitado.");
+      }catch(error){
+        console.error(error);
+        alert("No se pudo solicitar reset. Revisa reglas de Firestore.");
+      }
+    }
+
+    async function toggleBlock(item){
+      const block = !isBlocked(item);
+      let reason = "";
+
+      if(block){
+        reason = prompt("Motivo del bloqueo:");
+        if(reason === null) return;
+      }else{
+        const ok = confirm("¿Desbloquear este usuario?");
+        if(!ok) return;
+      }
+
+      try{
+        await updateDoc(doc(db, settings.collectionName, item.id), {
+          blocked:block,
+          idStatus:block ? "blocked" : "active",
+          blockReason:block ? (reason.trim() || "Sin motivo") : "",
+          blockedAt:block ? serverTimestamp() : null,
+          blockedBy:block ? currentUser.uid : "",
+          blockedBySellerId:block ? currentSeller.sellerId : "",
+          updatedAt:serverTimestamp()
+        });
+        alert(block ? "Usuario bloqueado." : "Usuario desbloqueado.");
+      }catch(error){
+        console.error(error);
+        alert("No se pudo actualizar. Revisa reglas de Firestore.");
+      }
+    }
+
+    function exportCSV(){
+      if(records.length === 0){
+        alert("No hay datos para exportar.");
+        return;
+      }
+
+      const rows = [
+        ["usuario","nombre","correo","notificacion","password","sellerId","approved","registro","advised","blocked","reset_id","doc_id"]
+      ];
+
+      for(const item of records){
+        rows.push([
+          getUsername(item),
+          getName(item),
+          getEmail(item),
+          getNotificationEmail(item),
+          getPassword(item),
+          item[settings.sellerField] || "",
+          isApproved(item) ? "si" : "no",
+          formatDateTime(getCreatedAt(item)),
+          isAdvised(item) ? "si" : "no",
+          isBlocked(item) ? "si" : "no",
+          isReset(item) ? "si" : "no",
+          item.id
+        ]);
+      }
+
+      const csv = rows.map(row => row.map(v => '"' + String(v ?? "").replaceAll('"','""') + '"').join(",")).join("\n");
+      const blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "usuarios_" + (currentSeller?.sellerId || "vendedor") + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function saveSettings(){
+      settings = {
+        collectionName: $("collectionName").value.trim() || "users",
+        sellerField: $("sellerField").value.trim() || "sellerId",
+        approvedField: $("approvedField").value.trim() || "approved"
+      };
+
+      localStorage.setItem("pv_collection", settings.collectionName);
+      localStorage.setItem("pv_sellerField", settings.sellerField);
+      localStorage.setItem("pv_approvedField", settings.approvedField);
+    }
+
+    function initTheme(){
+      const saved = localStorage.getItem("pv_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", saved);
+      refreshThemeButtons();
+    }
+
+    function toggleTheme(){
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("pv_theme", next);
+      refreshThemeButtons();
+    }
+
+    function refreshThemeButtons(){
+      const theme = document.documentElement.getAttribute("data-theme") || "light";
+      const label = theme === "dark" ? "Modo claro" : "Modo noche";
+      $("themeToggleLogin").textContent = label;
+      $("themeToggleApp").textContent = theme === "dark" ? "CLARO" : "NOCHE";
+    }
+
+    function showEmpty(text, query){
+      $("emptyBox").style.display = "block";
+      $("emptyText").textContent = text || "";
+      $("queryBox").textContent = query || "";
+    }
+
+    function openModal(title, html){
+      $("modalTitle").textContent = title;
+      $("modalBody").innerHTML = html;
+      $("modalBg").classList.remove("hidden");
+    }
+
+    function closeModal(){
+      $("modalBg").classList.add("hidden");
+      $("modalBody").innerHTML = "";
+    }
+
+    function showLoginMessage(text){
+      $("loginMsg").textContent = text;
+      $("loginMsg").style.display = "block";
+    }
+
+    function hideLoginMessage(){
+      $("loginMsg").textContent = "";
+      $("loginMsg").style.display = "none";
+    }
+
+    function normalizeSeller(value){
+      return String(value || "").trim().toUpperCase();
+    }
+
+    function getField(item, names, fallback=""){
+      for(const name of names){
+        if(item[name] !== undefined && item[name] !== null && item[name] !== "") return item[name];
+      }
+      return fallback;
+    }
+
+    function getUsername(item){
+      return getField(item, ["username","userName","usuario","login","name"], "Sin usuario");
+    }
+
+    function getName(item){
+      return getField(item, ["name","nombre","fullName","clientName","customerName"], "");
+    }
+
+    function getDisplayName(item){
+      return getName(item) || getUsername(item) || getEmail(item) || "Usuario";
+    }
+
+    function getEmail(item){
+      return getField(item, ["email","correo","mail"], "-");
+    }
+
+    function getNotificationEmail(item){
+      return getField(item, ["notificationEmail","emailNotification","correoNotificacion"], "-");
+    }
+
+    function getPhone(item){
+      return getField(item, ["phone","telefono","celular","whatsapp","mobile"], "-");
+    }
+
+    function getDocument(item){
+      return getField(item, ["dni","document","documento","idNumber","numeroDocumento"], item.id);
+    }
+
+    function getPassword(item){
+      return getField(item, ["password","pass","clave"], "-");
+    }
+
+    function getCreatedAt(item){
+      return getField(item, ["createdAt","created_at","createAt","createDate","fechaRegistro","registeredAt","date","fecha"], null);
+    }
+
+    function isApproved(item){
+      const raw = item[settings.approvedField];
+      if(raw === true) return true;
+      if(raw === false) return false;
+      const s = String(raw || item.status || item.estado || item.approvalStatus || "").trim().toLowerCase();
+      return ["approved","aprobado","aprobada","true","si","sí","ok"].includes(s) || s.includes("aprobad");
+    }
+
+    function isAdvised(item){
+      return item.advised === true || String(item.adviceStatus || "").toLowerCase() === "asesorado";
+    }
+
+    function isReset(item){
+      return item.resetIdRequested === true || String(item.idStatus || "").toLowerCase() === "reset_requested";
+    }
+
+    function isBlocked(item){
+      return item.blocked === true || String(item.idStatus || "").toLowerCase() === "blocked";
+    }
+
+    function getTime(item){
+      const raw = getCreatedAt(item);
+      if(!raw) return 0;
+      if(typeof raw.toDate === "function") return raw.toDate().getTime();
+      const t = new Date(raw).getTime();
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function formatDateTime(raw){
+      if(!raw) return "Sin fecha";
+
+      let date = null;
+      if(typeof raw.toDate === "function"){
+        date = raw.toDate();
+      }else if(raw.seconds){
+        date = new Date(raw.seconds * 1000);
+      }else{
+        const parsed = new Date(raw);
+        if(!isNaN(parsed.getTime())) date = parsed;
+      }
+
+      if(!date) return "Sin fecha";
+
+      const fecha = date.toLocaleDateString("es-PE", {
+        day:"2-digit",
+        month:"2-digit",
+        year:"numeric"
+      });
+
+      const hora = date.toLocaleTimeString("es-PE", {
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
+      return fecha + " " + hora;
+    }
+
+    function initials(value){
+      const text = String(value || "SY").trim();
+      if(!text) return "SY";
+      const parts = text.split(/\s+/).filter(Boolean);
+      if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+  </script>
+  <script>
+    window.addEventListener('error', function(){
+      setTimeout(function(){ if(!window.__sonyBootFinished && window.sonyFinishBoot) window.sonyFinishBoot(); }, 500);
+    });
+    window.addEventListener('unhandledrejection', function(){
+      setTimeout(function(){ if(!window.__sonyBootFinished && window.sonyFinishBoot) window.sonyFinishBoot(); }, 500);
+    });
+  </script>
+
+<script>
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById("installAppBtn");
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installBtn) installBtn.classList.add("show");
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        alert("Si no aparece la opción de instalación, abre el menú de Chrome y elige 'Instalar app' o 'Agregar a pantalla principal'.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.classList.remove("show");
+    });
+  }
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.classList.remove("show");
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch((error) => {
+        console.log("Service worker no registrado:", error);
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

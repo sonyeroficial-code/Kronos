@@ -1,0 +1,17 @@
+APP WEB INSTALABLE - SONYER
+
+Archivos incluidos:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icons/icon-192.png
+- icons/icon-512.png
+
+Cómo usar:
+1. Sube todos estos archivos a tu hosting en la misma carpeta.
+2. Abre la URL en Chrome.
+3. Chrome mostrará la opción para instalar la app.
+4. Si no aparece automáticamente, abre el menú de Chrome y toca "Instalar app" o "Agregar a pantalla principal".
+
+Importante:
+Para que Chrome permita instalar como app web, debe abrirse desde HTTPS o localhost.
